@@ -17,4 +17,5 @@ st.markdown("""<style>
 st.navigation([
     st.Page("prod/analyze.py", title="Analyze", icon="🛡️", default=True),
     st.Page("prod/evaluation.py", title="Evaluation", icon="📏"),
+    st.Page("prod/retrieval.py", title="Retrieval Analyst", icon="🔎"),
 ], position="top").run()
