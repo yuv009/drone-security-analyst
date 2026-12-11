@@ -1,0 +1,22 @@
+{
+ "negative": false,
+ "events": [
+  {
+   "start": 0.0,
+   "end": 2.0,
+   "type": "civilian_person",
+   "note": "pedestrian walking in frame"
+  },
+  {
+   "start": 29.0,
+   "end": 29.0,
+   "type": "civilian_vehicle",
+   "note": "civilian vehicles spotted in frame"
+  }
+ ],
+ "source": {
+  "video": "vids and clips\\VIRAT aerial\\videos\\09162008flight1tape1_1_h264.mp4",
+  "t0": 255.0
+ },
+ "labelled_by": "AI-assisted, human-verified"
+}

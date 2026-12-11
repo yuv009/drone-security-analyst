@@ -1,0 +1,22 @@
+{
+ "negative": false,
+ "events": [
+  {
+   "start": 3.0,
+   "end": 13.0,
+   "type": "civilian_vehicle",
+   "note": "red pickup parked next to shed"
+  },
+  {
+   "start": 15.0,
+   "end": 30.0,
+   "type": "civilian_person",
+   "note": "people on foot on the road by the vehicle park"
+  }
+ ],
+ "source": {
+  "video": "vids and clips\\VIRAT aerial\\videos\\09152008flight2tape1_5_h264.mp4",
+  "t0": 150.9
+ },
+ "labelled_by": "AI-assisted, human-verified"
+}

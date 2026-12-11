@@ -1,0 +1,22 @@
+{
+ "negative": false,
+ "events": [
+  {
+   "start": 0.0,
+   "end": 22.0,
+   "type": "civilian_vehicle",
+   "note": "red pickup drives out of the vehicle park onto the road"
+  },
+  {
+   "start": 25.0,
+   "end": 30.0,
+   "type": "civilian_vehicle",
+   "note": "red and green pickups in frame. zoomed out "
+  }
+ ],
+ "source": {
+  "video": "vids and clips\\VIRAT aerial\\videos\\09152008flight2tape2_1_h264.mp4",
+  "t0": 24.4
+ },
+ "labelled_by": "AI-assisted, human-verified"
+}

@@ -1,0 +1,8 @@
+.streamlit/secrets.toml
+.env
+__pycache__/
+models/
+output/prod_runs/
+process logs/
+vids and clips/uploads/
+output/runs/

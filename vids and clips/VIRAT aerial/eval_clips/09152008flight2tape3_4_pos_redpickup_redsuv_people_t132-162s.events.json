@@ -1,0 +1,28 @@
+{
+ "negative": false,
+ "events": [
+  {
+   "start": 0.0,
+   "end": 30.0,
+   "type": "civilian_vehicle",
+   "note": "red pickup parked by the hangar"
+  },
+  {
+   "start": 3.0,
+   "end": 30.0,
+   "type": "civilian_vehicle",
+   "note": "dark-red SUV at lower right"
+  },
+  {
+   "start": 8.0,
+   "end": 30.0,
+   "type": "civilian_person",
+   "note": "people on foot around the parked vehicles"
+  }
+ ],
+ "source": {
+  "video": "vids and clips\\VIRAT aerial\\videos\\09152008flight2tape3_4_h264.mp4",
+  "t0": 132.7
+ },
+ "labelled_by": "AI-assisted, human-verified"
+}

@@ -1,0 +1,28 @@
+{
+ "negative": false,
+ "events": [
+  {
+   "start": 0.0,
+   "end": 6.0,
+   "type": "civilian_vehicle",
+   "note": "red pickup in the yard"
+  },
+  {
+   "start": 18.0,
+   "end": 30.0,
+   "type": "civilian_person",
+   "note": "two people walking along the road"
+  },
+  {
+   "start": 0.0,
+   "end": 18.0,
+   "type": "civilian_person",
+   "note": "multiple persons working/walking in frame"
+  }
+ ],
+ "source": {
+  "video": "vids and clips\\VIRAT aerial\\videos\\09162008flight1tape1_1_h264.mp4",
+  "t0": 171.9
+ },
+ "labelled_by": "AI-assisted, human-verified"
+}
