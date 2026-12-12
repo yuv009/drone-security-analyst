@@ -36,6 +36,7 @@ class TrackParams:
     min_track_frames: int = 3                   # ignore tracks seen fewer times (flicker)
     bad_colors: tuple = ("red", "orange", "yellow", "blue", "other")   # vehicle colours NOT okay on a military base
     min_color_votes: int = 3                    # frames a track must show that colour before the rule fires
+    rules: tuple = ("new_person", "loitering", "crowd", "civilian_vehicle")   # enabled rules (set by commander.py)
 
 
 def group(cls_name: str) -> str:

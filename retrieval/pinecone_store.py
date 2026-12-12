@@ -39,6 +39,8 @@ def metadata(it: dict, unit: str) -> dict:
     m = {"unit": unit, "item_id": it["id"], "clip": it["clip"], "kind": it["kind"], "t": float(it["t"]),
          "t_src": float(it.get("t_src", it["t"])), "second": int(it["t"]), "path": it["path"],
          "time_source": it.get("time_source", "none")}
+    if it.get("fp"):
+        m["fp"] = it["fp"]                       # frame fingerprint (dHash) -> dedup of re-uploaded clips
     for k in ("utc_epoch", "lat", "lon", "alt_m"):
         if it.get(k) is not None:
             m[k] = float(it[k])
@@ -62,6 +64,19 @@ def upsert_unit(idx, items_by_id: dict, ids: list[str], vecs: np.ndarray, unit: 
         idx.upsert(vectors=recs, namespace=namespace)
         n += len(recs)
     return n
+
+
+def existing_ids(idx, prefix: str, namespace: str) -> set[str]:
+    """All vector ids in `namespace` starting with `prefix` (e.g. "<clip>|")."""
+    return {v.id for page in idx.list(prefix=prefix, namespace=namespace) for v in page}
+
+
+def fetch_meta(idx, ids: list[str], namespace: str, batch: int = 100) -> dict[str, dict]:
+    out = {}
+    for i in range(0, len(ids), batch):
+        r = idx.fetch(ids=ids[i:i + batch], namespace=namespace)
+        out.update({k: dict(v.metadata or {}) for k, v in r.vectors.items()})
+    return out
 
 
 def upload_local(items: list[dict], namespace: str = "demo", model_key: str = MODEL) -> dict:

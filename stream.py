@@ -34,6 +34,19 @@ from tracking import TrackParams, _in_zone, _new_tracker, box_color, detect_fram
 RUNS = Path("output/stream_runs")
 TRIGGERS = ("new_person", "loitering", "crowd", "civilian_vehicle")
 DONE = object()
+UPLOADS_NS = "uploads"          # shared Pinecone namespace for live-feed uploads when dedup=True
+FP_MAX_DIST = 10                # dHash bits that may differ and still count as "the same frame"
+
+
+def dhash(img) -> str:
+    """64-bit difference hash of a frame (hex). Same frame -> same/similar hash, even after re-encoding."""
+    g = cv2.resize(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (9, 8), interpolation=cv2.INTER_AREA)
+    bits = (g[:, 1:] > g[:, :-1]).flatten()
+    return f"{int(''.join('1' if b else '0' for b in bits), 2):016x}"
+
+
+def fp_dist(a: str, b: str) -> int:
+    return bin(int(a, 16) ^ int(b, 16)).count("1")
 
 
 # ------------------------------------------------------------------ ① online tracker + rules
@@ -77,25 +90,27 @@ class OnlineTracker:
             tr["last"], tr["n"] = t, tr["n"] + 1
             cls = tr["cls"].most_common(1)[0][0]
             grp = group(cls)
-            if tr["n"] == p.min_track_frames and grp == "person":          # confirmed new person
+            if tr["n"] == p.min_track_frames and grp == "person" and "new_person" in p.rules:          # confirmed new person
                 trig.append({"t": t, "trigger": "new_person", "detail": f"{cls} #{d['id']} appears"})
             if d.get("color") and grp == "vehicle":
                 tr["colors"][d["color"]] += 1
                 c, votes = tr["colors"].most_common(1)[0]
-                if c in p.bad_colors and votes >= p.min_color_votes and "civ" not in tr["fired"]:
+                if (c in p.bad_colors and votes >= p.min_color_votes and "civ" not in tr["fired"]
+                        and "civilian_vehicle" in p.rules):
                     tr["fired"].add("civ")
                     share = int(100 * votes / sum(tr["colors"].values()))
                     new_ev.append({"rule": "civilian_vehicle", "t": t, "track": d["id"], "class": cls,
                                    "detail": f"{c} {cls} #{d['id']} — not a military colour ({share}% of sightings)"})
             if _in_zone(d["box"], p.zone, self.W, self.H):
                 tr["zone_s"] += self.dt
-                if grp == "person" and tr["zone_s"] >= p.loiter_s and "loiter" not in tr["fired"]:
+                if (grp == "person" and tr["zone_s"] >= p.loiter_s and "loiter" not in tr["fired"]
+                        and "loitering" in p.rules):
                     tr["fired"].add("loiter")
                     new_ev.append({"rule": "loitering", "t": t, "track": d["id"], "class": cls,
                                    "detail": f"{cls} #{d['id']} inside the zone for {tr['zone_s']:.0f}s "
                                              f"(limit {p.loiter_s:g}s)"})
         persons = sum(d["group"] == "person" for d in dets)
-        if persons >= p.crowd_n and self.crowd_on is None:
+        if persons >= p.crowd_n and self.crowd_on is None and "crowd" in p.rules:
             self.crowd_on = t
             new_ev.append({"rule": "crowd", "t": t, "track": None, "class": "person",
                            "detail": f"{persons} persons visible (limit {p.crowd_n})"})
@@ -150,14 +165,19 @@ class Stream:
     def __init__(self, video: str | Path, speed: float = 1.0, provider: str = "gemini",
                  vlm_model: str = "gemini-flash-lite-latest", batch_size: int = 5, flush_s: float = 3.0,
                  concurrency: int = 5, heartbeat_s: float = 30.0, mission: str = MILITARY_BASE,
-                 embed: bool = True, params: TrackParams = TrackParams()):
+                 embed: bool = True, params: TrackParams = TrackParams(), dedup: bool = False):
         self.video, self.speed, self.p = Path(video), speed, params
         self.provider_name, self.vlm_model = provider, vlm_model
         self.batch_size, self.flush_s, self.concurrency, self.heartbeat_s = batch_size, flush_s, concurrency, heartbeat_s
         self.mission, self.embed_on = mission, embed
         self.run_id = time.strftime("%Y%m%d-%H%M%S") + "_" + self.video.stem[:40]
         self.dir = RUNS / self.run_id
-        self.namespace = "upload-" + self.run_id
+        # dedup=True: one shared namespace; ids = <clip name>|frame|<t>, so re-runs of a clip skip what's indexed
+        self.dedup = dedup
+        self.clip = self.video.stem[:60] if dedup else self.run_id
+        self.namespace = UPLOADS_NS if dedup else "upload-" + self.run_id
+        self._seen, self._seen_fp = set(), {}
+        self.native_fps = None
         self.stop_flag = threading.Event()
         self.lock = threading.Lock()
         self.state = {"status": "starting", "t": 0.0, "duration": 0.0, "lag_s": 0.0, "yolo_ms": 0, "frame": None,
@@ -206,6 +226,7 @@ class Stream:
             provider.model = self.vlm_model
         cap = cv2.VideoCapture(str(self.video))
         native = cap.get(cv2.CAP_PROP_FPS) or 30.0
+        self.native_fps = round(native, 3)
         total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
         S["duration"] = total / native
@@ -219,6 +240,13 @@ class Stream:
                 idx_pc = await asyncio.to_thread(P.index)
             except Exception as e:
                 S["errors"].append(f"Pinecone unavailable, embedding locally only: {e}")
+            if idx_pc is not None and self.dedup:
+                ok, first = cv2.VideoCapture(str(self.video)).read()
+                if ok:
+                    try:
+                        await asyncio.to_thread(self._dedup_init, idx_pc, P, first)
+                    except Exception as e:                                   # noqa: BLE001
+                        S["errors"].append(f"dedup check failed, embedding everything: {e}")
         vlm_q, emb_q = asyncio.Queue(), asyncio.Queue()
         sem = asyncio.Semaphore(self.concurrency)
         client = httpx.AsyncClient(timeout=60 + 15 * self.batch_size)
@@ -233,7 +261,7 @@ class Stream:
         S["status"] = "live"
         S["feed_start"] = time.time()          # wall clock when feed time 0 began (UI player syncs to it)
         S["speed"] = self.speed
-        wall0, idx = time.perf_counter(), 0
+        wall0, idx, last_save = time.perf_counter(), 0, 0.0
         while not self.stop_flag.is_set():
             if not cap.grab():
                 break
@@ -254,6 +282,7 @@ class Stream:
             ms = 1000 * (time.perf_counter() - c0)
             recent.append((t, img))
             with self.lock:
+                S["yolo_frames"] = S.get("yolo_frames", 0) + 1
                 S.update(t=round(t, 2), yolo_ms=round(ms), n_dets=len(dets),
                          lag_s=round(max(0.0, (time.perf_counter() - wall0) - t / self.speed), 1),
                          frame=_draw(img, dets))
@@ -263,6 +292,10 @@ class Stream:
                 self._log(kind="rule", t=round(t, 1), rule=e["rule"], detail=e["detail"])
             if new_ev:
                 self._recompute_alerts()                 # provisional alert appears immediately
+            if t - last_save >= 10:                      # partial outputs, so the agent can query a running feed
+                last_save = t
+                with self.lock:
+                    self._save(trk)
 
             # --- pick frames for the VLM (online version of vlm_selection)
             sel = []
@@ -343,6 +376,7 @@ class Stream:
         ok = [r for r in out if r.get("description")]
         S["vlm"]["done"] += len(ok)
         S["vlm"]["failed"] += len(out) - len(ok)
+        S["vlm"]["tokens"] += sum(a.get("tokens_in", 0) + a.get("tokens_out", 0) for a in attempts)
         tokens = sum(a.get("tokens_in", 0) + a.get("tokens_out", 0) for a in attempts)
         self._log(kind="vlm_done", txn=tid, frames=[k["frame_id"] for k in kfs], ok=len(ok), seconds=round(time.time() - t0, 1),
                   attempts=len(attempts), tokens=tokens,
@@ -358,7 +392,7 @@ class Stream:
 
     # ---- ③ embedding: two sources (YOLO, VLM) -> one queue -> MobileCLIP2 -> Pinecone
     def _base(self, t, start_epoch=None):
-        return {"clip": self.run_id, "t": round(t, 2), "t_src": round(t, 2), "negative_clip": False,
+        return {"clip": self.clip, "t": round(t, 2), "t_src": round(t, 2), "negative_clip": False,
                 "utc_epoch": round((start_epoch or self.state["started"]) + t, 3), "time_source": "upload"}
 
     def _grid_items(self, img, t, dets, trk, start_epoch):
@@ -366,7 +400,7 @@ class Stream:
         p = self.dir / "grid" / f"grid_{t:06.2f}.jpg"
         cv2.imwrite(str(p), img, [cv2.IMWRITE_JPEG_QUALITY, 88])
         tags = yolo_tags({"frames": [{"t": t, "dets": dets}], "events": trk.events}, t)
-        items = [{**self._base(t, start_epoch), "kind": "frame", "path": str(p).replace("\\", "/"),
+        items = [{**self._base(t, start_epoch), "kind": "frame", "path": str(p).replace("\\", "/"), "fp": dhash(img),
                   "vlm_reviewed": False, "selection_reason": ["none"], "vlm_risk": "unreviewed",
                   "caption": tags["yolo_text"], "caption_source": "yolo_template", **tags}]
         for d in dets:                                   # <=3 crops per track, >=3 s apart, confident boxes
@@ -390,7 +424,9 @@ class Stream:
         d = r["description"]
         tags = yolo_tags({"frames": [{"t": r["timestamp_s"], "dets": r.get("dets", [])}],
                           "events": list(self.state["events"])}, r["timestamp_s"])
+        img = cv2.imread(r["path"])
         return {**self._base(r["timestamp_s"]), "kind": "frame", "path": r["path"], "vlm_reviewed": True,
+                "fp": dhash(img) if img is not None else None,
                 "selection_reason": [r.get("why", r.get("reason", ""))], "vlm_risk": d.get("risk_hint", "none"),
                 "caption": caption_from(d), "caption_source": "vlm", **tags}
 
@@ -429,15 +465,55 @@ class Stream:
             except Exception as e:
                 S["errors"].append(f"{tid}: {type(e).__name__}: {e}")
 
+    def _dedup_init(self, idx, P, first_img):
+        """Decide the clip name and load what Pinecone already has for it.
+        Same name + same first frame -> same clip (skip what is indexed). Same name but a different video ->
+        a new name <stem>~<fp>, so the old clip is never overwritten."""
+        fp0, base = dhash(first_img), self.video.stem[:60]
+        for name in (base, f"{base}~{fp0[:8]}"):
+            ids = P.existing_ids(idx, name + "|", self.namespace)
+            frame_img = sorted(i for i in ids if "|frame|" in i and i.endswith("#img"))
+            if not frame_img:                                    # nothing indexed under this name -> new clip
+                self.clip = name
+                break
+            meta = P.fetch_meta(idx, frame_img[:1], self.namespace)  # earliest frame (ids sort by time)
+            old_fp = next(iter(meta.values()), {}).get("fp")
+            if old_fp and fp_dist(old_fp, fp0) <= FP_MAX_DIST:  # same video -> reuse
+                self.clip = name
+                self._seen = ids
+                self._seen_fp = {k: v.get("fp") for k, v in P.fetch_meta(idx, frame_img, self.namespace).items()}
+                break
+        else:
+            self.clip = f"{base}~{fp0[:8]}"
+        n_img = sum(i.endswith("#img") for i in self._seen)
+        self._log(kind="dedup", clip=self.clip, already_indexed=n_img,
+                  detail=f"{n_img} image vectors of '{self.clip}' already in Pinecone -> skipped when seen again"
+                  if n_img else f"new clip '{self.clip}' -> embedding everything")
+
+    def _already(self, it) -> bool:
+        """Image of this item is already in Pinecone (and, for 1 fps frames, it is really the same picture)."""
+        vid = it["id"] + "#img"
+        if vid not in self._seen:
+            return False
+        old = self._seen_fp.get(vid)
+        return not (it.get("fp") and old) or fp_dist(it["fp"], old) <= FP_MAX_DIST
+
     def _embed_upsert(self, items, idx_pc, P):
         m = _embedder()
         by_id = {it["id"]: it for it in items}
         frames = [it for it in items if it["kind"] == "frame"]
         crops = [it for it in items if it["kind"] == "crop"]
+        new_f = [f for f in frames if not self._already(f)]
+        new_c = [c for c in crops if not self._already(c)]
+        caps = [f for f in frames if f.get("caption") and (f.get("caption_source") == "vlm" or f in new_f)]
+        skipped = (len(frames) - len(new_f)) + (len(crops) - len(new_c))
+        if skipped:
+            with self.lock:
+                self.state["embed"]["skipped"] += skipped
         n = 0
-        jobs = [("frame_img", frames, lambda xs: m.embed_images([x["path"] for x in xs])),
-                ("crop_img", crops, lambda xs: m.embed_images([x["path"] for x in xs])),
-                ("caption", [f for f in frames if f.get("caption")], lambda xs: m.embed_texts([x["caption"] for x in xs]))]
+        jobs = [("frame_img", new_f, lambda xs: m.embed_images([x["path"] for x in xs])),
+                ("crop_img", new_c, lambda xs: m.embed_images([x["path"] for x in xs])),
+                ("caption", caps, lambda xs: m.embed_texts([x["caption"] for x in xs]))]
         for unit, xs, fn in jobs:
             if not xs:
                 continue
@@ -465,4 +541,7 @@ class Stream:
             {"alerts": S["alerts"], "dismissed": S["dismissed"]}, indent=1))
         (self.dir / "stream_log.json").write_text(json.dumps(
             {"vlm": dict(S["vlm"]), "embed": dict(S["embed"]), "log": list(S["log"]), "errors": S["errors"],
-             "namespace": self.namespace, "video": str(self.video), "speed": self.speed}, indent=1, default=str))
+             "namespace": self.namespace, "clip": self.clip, "video": str(self.video), "speed": self.speed,
+             "duration_s": round(S["duration"], 2), "native_fps": self.native_fps,
+             "analysis_fps": self.p.analysis_fps, "yolo_frames": S.get("yolo_frames", 0)},
+            indent=1, default=str))

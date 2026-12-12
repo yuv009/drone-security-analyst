@@ -14,6 +14,7 @@ import json
 import os
 import time
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 import cv2
@@ -24,7 +25,7 @@ from missions import MILITARY_BASE
 from retrieval import pinecone_store as P
 from retrieval import search, telemetry
 from retrieval.corpus import CLIPS_DIR, eval_run_dir, load_items
-from retrieval.timeline import Timeline
+from retrieval.timeline import SITE_TZ, Timeline
 
 SEV = {"none": 0, "low": 1, "medium": 2, "high": 3}
 MAX_IMAGES = 12          # frames sent as images to Gemini per search; the rest go as text
@@ -35,10 +36,29 @@ CAP_RATIO, CAP_MIN, CAP_MAX = 0.05, 10, 40   # result cap = 5% of frames in scop
 STREAM_RUNS = Path("output/stream_runs")
 
 
-def stream_runs() -> list[Path]:
-    """Finished live-feed runs that have indexed items."""
-    return sorted((d for d in STREAM_RUNS.glob("*") if (d / "items.jsonl").exists() and (d / "alerts.json").exists()),
+def run_info(run: Path) -> dict:
+    """namespace + clip name of a live-feed run (older runs: one namespace per run, clip = run name)."""
+    try:
+        log = json.loads((run / "stream_log.json").read_text())
+    except (OSError, ValueError):
+        log = {}
+    return {"ns": log.get("namespace") or "upload-" + run.name, "clip": log.get("clip") or run.name}
+
+
+def stream_runs(latest_per_clip: bool = True) -> list[Path]:
+    """Live-feed runs that have indexed items (newest first). latest_per_clip: a clip that was run several
+    times counts once (its newest run), so re-runs don't double the counts."""
+    runs = sorted((d for d in STREAM_RUNS.glob("*") if (d / "items.jsonl").exists() and (d / "alerts.json").exists()),
                   reverse=True)
+    if not latest_per_clip:
+        return runs
+    seen, out = set(), []
+    for r in runs:
+        key = (run_info(r)["ns"], run_info(r)["clip"])
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
 
 
 class DemoData:
@@ -46,23 +66,28 @@ class DemoData:
     day = yesterday) + any live-feed runs (ns "upload-<run>", real time, unshifted).
     Every record carries `disp` = display epoch (what the user sees) and `ns` = its Pinecone namespace."""
 
-    def __init__(self, runs: list[Path] | tuple = ()):
-        demo = load_items()
-        self.tl = Timeline([it["utc_epoch"] for it in demo if it.get("utc_epoch")])
+    def __init__(self, runs: list[Path] | tuple = (), demo: bool = True):
+        """demo=False -> only the given live-feed runs (e.g. chat about the feed that is playing)."""
+        items = load_items()
+        self.demo = demo
+        self.tl = Timeline([it["utc_epoch"] for it in items if it.get("utc_epoch")])
         self.ns_shift = {"demo": self.tl.shift}
+        self.ns_clips = {}                 # shared namespace -> clips loaded from it (search filters on these)
         self.items, self.tracks, self.alerts, self.runs = [], [], [], []
-        for it in demo:
+        for it in (items if demo else []):
             self.items.append({**it, "ns": "demo", "disp": (it.get("utc_epoch") or 0) + self.tl.shift or None})
         sh = self.tl.shift
         idx_path = Path("output/retrieval/demo_index.json")      # compact, deployable (python -m retrieval.demo_index)
-        if idx_path.exists():
+        if not demo:
+            pass
+        elif idx_path.exists():
             di = json.loads(idx_path.read_text())
             for tr in di["tracks"]:
                 self.tracks.append({**tr, "disp_first": tr["utc_first"] and tr["utc_first"] + sh,
                                     "disp_last": tr["utc_last"] and tr["utc_last"] + sh})
             for a in di["alerts"]:
                 self.alerts.append({**a, "disp": a["utc"] and a["utc"] + sh})
-        for lab_path in ([] if idx_path.exists() else sorted(CLIPS_DIR.glob("*.events.json"))):
+        for lab_path in ([] if (idx_path.exists() or not demo) else sorted(CLIPS_DIR.glob("*.events.json"))):
             clip = lab_path.name.replace(".events.json", "")
             lab = json.loads(lab_path.read_text())
             t0 = float(lab["source"]["t0"])
@@ -97,8 +122,10 @@ class DemoData:
 
     def _add_run(self, run: Path):
         """A live-feed run: items.jsonl (appended while streaming; last version of an id wins)."""
-        ns = "upload-" + run.name
+        info = run_info(run)
+        ns, clip = info["ns"], info["clip"]
         self.ns_shift[ns] = 0
+        self.ns_clips.setdefault(ns, set()).add(clip)
         by_id = {}
         for line in (run / "items.jsonl").read_text().splitlines():
             if line.strip():
@@ -110,12 +137,12 @@ class DemoData:
         start = min(it["utc_epoch"] - it["t"] for it in its)
         for it in its:
             self.items.append({**it, "ns": ns, "disp": it["utc_epoch"]})
-        self._add_tracks_alerts(run.name, run, lambda t: start + t)
+        self._add_tracks_alerts(clip, run, lambda t: start + t)
         self.runs.append({"run": run.name, "ns": ns, "start": start,
                           "end": max(it["utc_epoch"] for it in its)})
 
     def describe_time(self) -> str:
-        s = self.tl.describe()
+        s = self.tl.describe() if self.demo else f"Today is {datetime.now(SITE_TZ):%A %d %B %Y} (site time)."
         for r in self.runs:
             s += (f" Live-feed upload {r['run']} was processed {self.tl.fmt_disp(r['start'])} -> "
                   f"{Timeline.fmt_disp(r['end'])[-8:]} (real time, today or earlier).")
@@ -201,6 +228,8 @@ class Tools:
                 flt["utc_epoch"] = {k: v - shift for k, v in (("$gte", lo), ("$lte", hi)) if v is not None}
             if clip:
                 flt["clip"] = {"$eq": clip}
+            elif ns != "demo" and ns in self.d.ns_clips:          # shared namespace: only the loaded clips
+                flt["clip"] = {"$in": sorted(self.d.ns_clips[ns])}
             for u in search.UNITS:
                 ranks[u] += [(iid, s) for iid, s, _ in P.query(self.idx, qv, u, ns, 200, True, flt, self.mk)]
         for u in ranks:
@@ -288,14 +317,20 @@ Rules:
 
 
 class Agent:
-    def __init__(self, tools: Tools, model: str | None = None, max_rounds: int = 4):
+    def __init__(self, tools: Tools, model: str | None = None, max_rounds: int = 4, mission: str | None = None):
         self.tools, self.max_rounds = tools, max_rounds
         self.model = model or os.environ.get("AGENT_MODEL", "gemini-flash-lite-latest")
         self.key = os.environ.get("GEMINI_API_KEY", "")
         if not self.key:
             raise RuntimeError("GEMINI_API_KEY not set (add it to .env)")
+        self.mission = mission or MILITARY_BASE
         self.reset()
-        self.system = SYSTEM.format(mission=MILITARY_BASE, timeline=tools.d.describe_time(), summary=tools.d.summary())
+        self.set_tools(tools)
+
+    def set_tools(self, tools: "Tools"):
+        """Swap in fresh data (e.g. a live feed that has grown) without losing the conversation."""
+        self.tools = tools
+        self.system = SYSTEM.format(mission=self.mission, timeline=tools.d.describe_time(), summary=tools.d.summary())
 
     def _call(self, contents):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"

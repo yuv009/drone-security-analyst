@@ -1,0 +1,3130 @@
+{
+ "summary": [
+  {
+   "config": "exact",
+   "P@5": 0.486,
+   "P@10": 0.493,
+   "Hit@5": 0.786,
+   "MRR": 0.565,
+   "nDCG@10": 0.483,
+   "ms": 6.521
+  },
+  {
+   "config": "fuzzy",
+   "P@5": 0.471,
+   "P@10": 0.579,
+   "Hit@5": 0.786,
+   "MRR": 0.565,
+   "nDCG@10": 0.546,
+   "ms": 141.493
+  },
+  {
+   "config": "bm25",
+   "P@5": 0.657,
+   "P@10": 0.686,
+   "Hit@5": 0.786,
+   "MRR": 0.714,
+   "nDCG@10": 0.675,
+   "ms": 0.579
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "P@5": 0.543,
+   "P@10": 0.507,
+   "Hit@5": 0.786,
+   "MRR": 0.667,
+   "nDCG@10": 0.518,
+   "ms": 96.85
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "P@5": 0.629,
+   "P@10": 0.6,
+   "Hit@5": 0.857,
+   "MRR": 0.69,
+   "nDCG@10": 0.6,
+   "ms": 87.557
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "P@5": 0.643,
+   "P@10": 0.543,
+   "Hit@5": 0.929,
+   "MRR": 0.789,
+   "nDCG@10": 0.591,
+   "ms": 74.621
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "P@5": 0.643,
+   "P@10": 0.557,
+   "Hit@5": 0.929,
+   "MRR": 0.802,
+   "nDCG@10": 0.593,
+   "ms": 73.814
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "P@5": 0.757,
+   "P@10": 0.793,
+   "Hit@5": 0.929,
+   "MRR": 0.852,
+   "nDCG@10": 0.79,
+   "ms": 57.964
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "P@5": 0.743,
+   "P@10": 0.707,
+   "Hit@5": 0.857,
+   "MRR": 0.821,
+   "nDCG@10": 0.719,
+   "ms": 82.207
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "P@5": 0.714,
+   "P@10": 0.65,
+   "Hit@5": 1.0,
+   "MRR": 0.893,
+   "nDCG@10": 0.689,
+   "ms": 112.214
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "P@5": 0.8,
+   "P@10": 0.786,
+   "Hit@5": 0.857,
+   "MRR": 0.872,
+   "nDCG@10": 0.795,
+   "ms": 100.4
+  }
+ ],
+ "per_question": [
+  {
+   "config": "exact",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.7799082337019198,
+   "ms": 9.7,
+   "top5": [
+    "pos_redpickup_people_t150-180s@1s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@13s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7416702490101528,
+   "ms": 8.1,
+   "top5": [
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7416702490101528,
+   "ms": 6.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 0.6,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.3436966913921454,
+   "ms": 7.4,
+   "top5": [
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "pos_redpickup_people_t150-180s@15s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.4,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.5215784827120726,
+   "ms": 7.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@14s",
+    "pos_redpickup_people_t150-180s@15s",
+    "pos_redpickup_people_t150-180s@19s",
+    "t2tape2_1_pos_redcar_t169-199s@3s",
+    "t2tape2_1_pos_redcar_t169-199s@4s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.6442227883107535,
+   "ms": 7.6,
+   "top5": [
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "t2tape2_1_pos_redcar_t169-199s@0s",
+    "t2tape2_1_pos_redcar_t169-199s@2s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6563033086078545,
+   "ms": 4.2,
+   "top5": [
+    "pos_redpickup_people_t171-201s@5s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s",
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.25,
+   "nDCG@10": 0.45763598457996507,
+   "ms": 6.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s",
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.5107164012496701,
+   "ms": 6.0,
+   "top5": [
+    "s_pedestrian_vehicle_t255-285s@0s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@14s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.3,
+   "Hit@5": 0.0,
+   "MRR": 0.16666666666666666,
+   "nDCG@10": 0.22119341301481266,
+   "ms": 5.3,
+   "top5": [
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@14s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.8,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.4288398090337664,
+   "ms": 5.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@14s",
+    "pos_redpickup_people_t150-180s@15s",
+    "pos_redpickup_people_t150-180s@18s",
+    "pos_redpickup_people_t150-180s@19s",
+    "pos_redpickup_people_t150-180s@20s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7125523635307982,
+   "ms": 6.8,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@17s",
+    "pickup_redsuv_people_t132-162s@18s",
+    "pickup_redsuv_people_t132-162s@19s",
+    "pickup_redsuv_people_t132-162s@20s",
+    "1_1_pos_redcar_person_t83-113s@23s"
+   ]
+  },
+  {
+   "config": "exact",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 5.5,
+   "top5": []
+  },
+  {
+   "config": "exact",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 6.7,
+   "top5": [
+    "pos_redpickup_people_t150-180s@20s",
+    "3_1_neg_fields_redroof_t15-45s@30s",
+    "1_1_pos_redcar_person_t83-113s@30s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.7799082337019198,
+   "ms": 138.5,
+   "top5": [
+    "pos_redpickup_people_t150-180s@1s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@13s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7416702490101528,
+   "ms": 68.2,
+   "top5": [
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.7799082337019198,
+   "ms": 114.7,
+   "top5": [
+    "pos_redpickup_people_t150-180s@1s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@13s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7416702490101528,
+   "ms": 66.7,
+   "top5": [
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.2,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.4899308685417079,
+   "ms": 114.3,
+   "top5": [
+    "pos_redpickup_people_t150-180s@14s",
+    "pos_redpickup_people_t150-180s@19s",
+    "t2tape2_1_pos_redcar_t169-199s@3s",
+    "t2tape2_1_pos_redcar_t169-199s@4s",
+    "t2tape2_1_pos_redcar_t169-199s@5s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.6442227883107535,
+   "ms": 186.4,
+   "top5": [
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "t2tape2_1_pos_redcar_t169-199s@0s",
+    "t2tape2_1_pos_redcar_t169-199s@2s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7416702490101528,
+   "ms": 206.1,
+   "top5": [
+    "pos_redpickup_people_t171-201s@5s",
+    "t2tape2_1_pos_redcar_t169-199s@17s",
+    "t2tape2_1_pos_redcar_t169-199s@22s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 0.25,
+   "nDCG@10": 0.5309999066793252,
+   "ms": 207.2,
+   "top5": [
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@1s",
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.5107164012496701,
+   "ms": 126.4,
+   "top5": [
+    "s_pedestrian_vehicle_t255-285s@0s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@14s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.3,
+   "Hit@5": 0.0,
+   "MRR": 0.16666666666666666,
+   "nDCG@10": 0.22119341301481266,
+   "ms": 189.5,
+   "top5": [
+    "pos_redpickup_people_t150-180s@2s",
+    "pos_redpickup_people_t150-180s@4s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@14s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.5215784827120726,
+   "ms": 105.8,
+   "top5": [
+    "pos_redpickup_people_t150-180s@14s",
+    "pos_redpickup_people_t150-180s@19s",
+    "pos_redpickup_people_t150-180s@20s",
+    "2tape2_1_pos_redpickup_t24-54s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@26s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9363792118010481,
+   "ms": 183.3,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@17s",
+    "pickup_redsuv_people_t132-162s@18s",
+    "pickup_redsuv_people_t132-162s@19s",
+    "pickup_redsuv_people_t132-162s@20s",
+    "1_1_pos_redcar_person_t83-113s@23s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 91.8,
+   "top5": [
+    "lds_military_vehicle_t181-211s@0s",
+    "3_1_neg_fields_redroof_t15-45s@30s"
+   ]
+  },
+  {
+   "config": "fuzzy",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 182.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@20s",
+    "3_1_neg_fields_redroof_t15-45s@30s",
+    "1_1_pos_redcar_person_t83-113s@30s",
+    "2tape2_1_pos_redpickup_t24-54s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@26s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.933745776545611,
+   "ms": 0.0,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "pos_redpickup_people_t171-201s@5s",
+    "pos_redpickup_people_t171-201s@0s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "1_1_pos_redcar_person_t83-113s@27s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9305687780632227,
+   "ms": 0.0,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "t2tape2_1_pos_redcar_t169-199s@1s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9266360779006398,
+   "ms": 0.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "t2tape2_1_pos_redcar_t169-199s@1s",
+    "t2tape2_1_pos_redcar_t169-199s@3s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 0.4,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.43042149375026456,
+   "ms": 0.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@25s",
+    "t2tape2_1_pos_redcar_t169-199s@25s",
+    "3_1_neg_fields_redroof_t15-45s@13s",
+    "3_1_neg_fields_redroof_t15-45s@24s",
+    "pickup_redsuv_people_t132-162s@2s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9363792118010481,
+   "ms": 0.0,
+   "top5": [
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@17s",
+    "pos_redpickup_people_t171-201s@14s",
+    "pos_redpickup_people_t171-201s@8s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8701249883466592,
+   "ms": 0.0,
+   "top5": [
+    "pos_redpickup_people_t171-201s@5s",
+    "2tape2_1_pos_redpickup_t24-54s@26s",
+    "t2tape2_1_pos_redcar_t169-199s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@27s",
+    "1_1_pos_redcar_person_t83-113s@25s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8115558478722845,
+   "ms": 0.0,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@28s",
+    "pickup_redsuv_people_t132-162s@16s",
+    "pos_redpickup_people_t150-180s@0s",
+    "pos_redpickup_people_t150-180s@13s",
+    "pos_redpickup_people_t150-180s@6s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9266360779006398,
+   "ms": 5.3,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@26s",
+    "t2tape2_1_pos_redcar_t169-199s@29s",
+    "pickup_redsuv_people_t132-162s@1s",
+    "t2tape2_1_pos_redcar_t169-199s@28s",
+    "2tape2_1_pos_redpickup_t24-54s@6s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 0.0,
+   "top5": [
+    "pos_redpickup_people_t171-201s@29s",
+    "s_pedestrian_vehicle_t255-285s@0s",
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@17s",
+    "pos_redpickup_people_t171-201s@14s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.5,
+   "Hit@5": 0.0,
+   "MRR": 0.16666666666666666,
+   "nDCG@10": 0.3510684246681534,
+   "ms": 0.0,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@21s",
+    "1_1_pos_redcar_person_t83-113s@20s",
+    "1_1_pos_redcar_person_t83-113s@22s",
+    "1_1_pos_redcar_person_t83-113s@6s",
+    "1_1_pos_redcar_person_t83-113s@5s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.5559026721867443,
+   "ms": 0.0,
+   "top5": [
+    "lds_military_vehicle_t181-211s@0s",
+    "2tape2_1_pos_redpickup_t24-54s@24s",
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@29s",
+    "2tape2_1_pos_redpickup_t24-54s@26s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7759944384848244,
+   "ms": 0.0,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@23s",
+    "1_1_pos_redcar_person_t83-113s@22s",
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@29s",
+    "1_1_pos_redcar_person_t83-113s@21s"
+   ]
+  },
+  {
+   "config": "bm25",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 0.0,
+   "top5": []
+  },
+  {
+   "config": "bm25",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 2.8,
+   "top5": [
+    "3_1_neg_fields_redroof_t15-45s@30s",
+    "1_1_pos_redcar_person_t83-113s@30s",
+    "pos_redpickup_people_t150-180s@20s",
+    "1_1_pos_redcar_person_t83-113s@21s",
+    "1_1_pos_redcar_person_t83-113s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 113.4,
+   "top5": [
+    "pos_redpickup_people_t171-201s@5s",
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@3s",
+    "t2tape2_1_pos_redcar_t169-199s@6s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9266360779006398,
+   "ms": 140.9,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@13s",
+    "2tape2_1_pos_redpickup_t24-54s@21s",
+    "2tape2_1_pos_redpickup_t24-54s@19s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9305687780632227,
+   "ms": 89.4,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "t2tape2_1_pos_redcar_t169-199s@1s",
+    "t2tape2_1_pos_redcar_t169-199s@2s",
+    "t2tape2_1_pos_redcar_t169-199s@0s",
+    "t2tape2_1_pos_redcar_t169-199s@6s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6203974344166847,
+   "ms": 71.9,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@13s",
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "t2tape1_1_neg_forest_t262-292s@7s",
+    "2tape2_1_pos_redpickup_t24-54s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.2,
+   "P@10": 0.2,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.2934556883974402,
+   "ms": 50.5,
+   "top5": [
+    "pos_redpickup_people_t150-180s@15s",
+    "2tape2_1_pos_redpickup_t24-54s@22s",
+    "3_1_neg_fields_redroof_t15-45s@30s",
+    "2tape2_1_pos_redpickup_t24-54s@23s",
+    "t2tape1_1_neg_forest_t262-292s@7s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.08333333333333333,
+   "nDCG@10": 0.0,
+   "ms": 64.2,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "1_1_pos_redcar_person_t83-113s@4s",
+    "pos_redpickup_people_t171-201s@9s",
+    "1_1_pos_redcar_person_t83-113s@5s",
+    "s_pedestrian_vehicle_t255-285s@5s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.09090909090909091,
+   "nDCG@10": 0.0,
+   "ms": 61.0,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@5s",
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "pos_redpickup_people_t171-201s@9s",
+    "s_pedestrian_vehicle_t255-285s@5s",
+    "1_1_pos_redcar_person_t83-113s@11s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 108.0,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@13s",
+    "pos_redpickup_people_t150-180s@7s",
+    "t2tape2_1_pos_redcar_t169-199s@1s",
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@19s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.0,
+   "P@10": 0.1,
+   "Hit@5": 0.0,
+   "MRR": 0.16666666666666666,
+   "nDCG@10": 0.07839826897867533,
+   "ms": 79.1,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@22s",
+    "2tape2_1_pos_redpickup_t24-54s@23s",
+    "t2tape1_1_neg_forest_t262-292s@18s",
+    "3_1_neg_fields_redroof_t15-45s@30s",
+    "2tape2_1_pos_redpickup_t24-54s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.2685529228900211,
+   "ms": 96.1,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@16s",
+    "t2tape2_1_pos_redcar_t169-199s@6s",
+    "pos_redpickup_people_t171-201s@22s",
+    "t2tape2_1_pos_redcar_t169-199s@7s",
+    "pos_redpickup_people_t171-201s@17s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.32506401244400185,
+   "ms": 124.3,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@16s",
+    "2tape2_1_pos_redpickup_t24-54s@22s",
+    "pos_redpickup_people_t150-180s@15s",
+    "2tape2_1_pos_redpickup_t24-54s@23s",
+    "pos_redpickup_people_t171-201s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.4198523768135526,
+   "ms": 144.5,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@23s",
+    "2tape2_1_pos_redpickup_t24-54s@20s",
+    "pos_redpickup_people_t171-201s@23s",
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "pos_redpickup_people_t150-180s@15s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.4,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.48882922182497546,
+   "ms": 65.2,
+   "top5": [
+    "t2tape1_1_neg_forest_t262-292s@5s",
+    "t2tape1_1_neg_forest_t262-292s@12s",
+    "lds_military_vehicle_t181-211s@30s",
+    "3_1_neg_fields_redroof_t15-45s@9s",
+    "3_1_neg_fields_redroof_t15-45s@2s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 frame_img",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.905211635630449,
+   "ms": 147.4,
+   "top5": [
+    "t2tape1_1_neg_forest_t262-292s@12s",
+    "t2tape1_1_neg_forest_t262-292s@27s",
+    "t2tape1_1_neg_forest_t262-292s@21s",
+    "lds_military_vehicle_t181-211s@30s",
+    "t2tape1_1_neg_forest_t262-292s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 123.0,
+   "top5": [
+    "pos_redpickup_people_t150-180s@9s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "pos_redpickup_people_t171-201s@2s",
+    "pos_redpickup_people_t150-180s@6s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 71.1,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@11s",
+    "pos_redpickup_people_t171-201s@0s",
+    "pos_redpickup_people_t171-201s@2s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7917063341896681,
+   "ms": 79.3,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@19s",
+    "pos_redpickup_people_t171-201s@8s",
+    "t2tape2_1_pos_redcar_t169-199s@21s",
+    "t2tape2_1_pos_redcar_t169-199s@14s",
+    "pos_redpickup_people_t171-201s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 87.5,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t171-201s@0s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t171-201s@2s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.6,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.6410457898283652,
+   "ms": 70.7,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@5s",
+    "1_1_pos_redcar_person_t83-113s@21s",
+    "pos_redpickup_people_t150-180s@19s",
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t171-201s@29s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.48882922182497546,
+   "ms": 71.4,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@7s",
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "pos_redpickup_people_t171-201s@15s",
+    "pos_redpickup_people_t171-201s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.2685529228900211,
+   "ms": 80.2,
+   "top5": [
+    "pos_redpickup_people_t171-201s@24s",
+    "pos_redpickup_people_t171-201s@15s",
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t171-201s@9s",
+    "pos_redpickup_people_t171-201s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 96.8,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@7s",
+    "pos_redpickup_people_t150-180s@6s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "pickup_redsuv_people_t132-162s@17s",
+    "2tape2_1_pos_redpickup_t24-54s@9s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.8,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.5072380780124417,
+   "ms": 80.4,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@5s",
+    "pos_redpickup_people_t150-180s@19s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@24s",
+    "pos_redpickup_people_t171-201s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.4636440365082036,
+   "ms": 90.1,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "t2tape2_1_pos_redcar_t169-199s@28s",
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "pos_redpickup_people_t171-201s@9s",
+    "pos_redpickup_people_t171-201s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.47010174003740723,
+   "ms": 126.4,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@5s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@24s",
+    "s_pedestrian_vehicle_t255-285s@24s",
+    "3_1_neg_fields_redroof_t15-45s@12s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7682269253321374,
+   "ms": 136.9,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@26s",
+    "pickup_redsuv_people_t132-162s@26s",
+    "pos_redpickup_people_t150-180s@19s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "pickup_redsuv_people_t132-162s@21s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 56.4,
+   "top5": [
+    "s_pedestrian_vehicle_t255-285s@21s",
+    "3_1_neg_fields_redroof_t15-45s@17s",
+    "s_pedestrian_vehicle_t255-285s@19s",
+    "s_pedestrian_vehicle_t255-285s@27s",
+    "t2tape2_1_pos_redcar_t169-199s@25s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 crop_img",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 55.6,
+   "top5": [
+    "s_pedestrian_vehicle_t255-285s@19s",
+    "s_pedestrian_vehicle_t255-285s@22s",
+    "s_pedestrian_vehicle_t255-285s@15s",
+    "s_pedestrian_vehicle_t255-285s@27s",
+    "3_1_neg_fields_redroof_t15-45s@17s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 64.8,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "pos_redpickup_people_t150-180s@3s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@11s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 74.2,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "t2tape2_1_pos_redcar_t169-199s@15s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7273298443105218,
+   "ms": 79.8,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "pickup_redsuv_people_t132-162s@4s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7702043899253146,
+   "ms": 103.5,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "3_1_neg_fields_redroof_t15-45s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.6,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.4690000933206748,
+   "ms": 83.1,
+   "top5": [
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@22s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "t2tape1_1_neg_forest_t262-292s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.5837154733670048,
+   "ms": 87.6,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@2s",
+    "3_1_neg_fields_redroof_t15-45s@24s",
+    "3_1_neg_fields_redroof_t15-45s@13s",
+    "2tape2_1_pos_redpickup_t24-54s@1s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.5173633627401372,
+   "ms": 67.7,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@2s",
+    "1_1_pos_redcar_person_t83-113s@19s",
+    "2tape2_1_pos_redpickup_t24-54s@28s",
+    "3_1_neg_fields_redroof_t15-45s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6830838076905165,
+   "ms": 71.3,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "2tape2_1_pos_redpickup_t24-54s@2s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "3_1_neg_fields_redroof_t15-45s@13s",
+    "3_1_neg_fields_redroof_t15-45s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.4690000933206748,
+   "ms": 110.1,
+   "top5": [
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@22s",
+    "pos_redpickup_people_t171-201s@21s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "t2tape1_1_neg_forest_t262-292s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.5111707781750244,
+   "ms": 73.6,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@19s",
+    "2tape2_1_pos_redpickup_t24-54s@28s",
+    "pos_redpickup_people_t150-180s@24s",
+    "pos_redpickup_people_t171-201s@27s",
+    "pos_redpickup_people_t171-201s@26s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6780494608112011,
+   "ms": 66.7,
+   "top5": [
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@22s",
+    "pos_redpickup_people_t171-201s@23s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "2tape2_1_pos_redpickup_t24-54s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.00847457627118644,
+   "nDCG@10": 0.0,
+   "ms": 54.4,
+   "top5": [
+    "t2tape1_1_neg_forest_t262-292s@16s",
+    "t2tape1_1_neg_forest_t262-292s@17s",
+    "t2tape1_1_neg_forest_t262-292s@18s",
+    "t2tape1_1_neg_forest_t262-292s@19s",
+    "t2tape1_1_neg_forest_t262-292s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.7799082337019198,
+   "ms": 53.8,
+   "top5": [
+    "lds_military_vehicle_t181-211s@30s",
+    "t2tape1_1_neg_forest_t262-292s@17s",
+    "t2tape1_1_neg_forest_t262-292s@19s",
+    "t2tape1_1_neg_forest_t262-292s@18s",
+    "t2tape1_1_neg_forest_t262-292s@22s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 caption",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.2,
+   "P@10": 0.1,
+   "Hit@5": 1.0,
+   "MRR": 0.2,
+   "nDCG@10": 0.08514311764162098,
+   "ms": 54.1,
+   "top5": [
+    "lds_military_vehicle_t181-211s@30s",
+    "1_1_pos_redcar_person_t83-113s@19s",
+    "2tape2_1_pos_redpickup_t24-54s@28s",
+    "2tape2_1_pos_redpickup_t24-54s@24s",
+    "t2tape1_1_neg_forest_t262-292s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9266360779006398,
+   "ms": 74.4,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@15s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.933745776545611,
+   "ms": 63.4,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@12s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8553475075669356,
+   "ms": 74.4,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "t2tape2_1_pos_redcar_t169-199s@1s",
+    "t2tape2_1_pos_redcar_t169-199s@14s",
+    "pos_redpickup_people_t150-180s@11s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9363792118010481,
+   "ms": 76.9,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "2tape2_1_pos_redpickup_t24-54s@4s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6325414799409711,
+   "ms": 72.1,
+   "top5": [
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@24s",
+    "pos_redpickup_people_t171-201s@23s",
+    "2tape2_1_pos_redpickup_t24-54s@20s",
+    "pos_redpickup_people_t171-201s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.2,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.20483424751859086,
+   "ms": 70.4,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "pos_redpickup_people_t150-180s@27s",
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "pos_redpickup_people_t171-201s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.2,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.2758471541718663,
+   "ms": 76.4,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "1_1_pos_redcar_person_t83-113s@23s",
+    "pos_redpickup_people_t171-201s@12s",
+    "1_1_pos_redcar_person_t83-113s@8s",
+    "pos_redpickup_people_t171-201s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8389574121760601,
+   "ms": 71.7,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "pos_redpickup_people_t150-180s@7s",
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "2tape2_1_pos_redpickup_t24-54s@1s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.5271064966405454,
+   "ms": 76.9,
+   "top5": [
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@24s",
+    "3_1_neg_fields_redroof_t15-45s@12s",
+    "pos_redpickup_people_t171-201s@23s",
+    "t2tape1_1_neg_forest_t262-292s@18s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.4658230948382866,
+   "ms": 71.8,
+   "top5": [
+    "pos_redpickup_people_t171-201s@20s",
+    "1_1_pos_redcar_person_t83-113s@3s",
+    "pos_redpickup_people_t150-180s@24s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "2tape2_1_pos_redpickup_t24-54s@12s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7605591431973847,
+   "ms": 94.2,
+   "top5": [
+    "pos_redpickup_people_t171-201s@20s",
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t150-180s@15s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "pos_redpickup_people_t171-201s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.3,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.38113435412201996,
+   "ms": 92.6,
+   "top5": [
+    "pos_redpickup_people_t171-201s@24s",
+    "3_1_neg_fields_redroof_t15-45s@12s",
+    "2tape2_1_pos_redpickup_t24-54s@23s",
+    "pos_redpickup_people_t171-201s@21s",
+    "2tape2_1_pos_redpickup_t24-54s@29s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.5626475208496899,
+   "ms": 57.5,
+   "top5": [
+    "lds_military_vehicle_t181-211s@30s",
+    "3_1_neg_fields_redroof_t15-45s@17s",
+    "t2tape1_1_neg_forest_t262-292s@22s",
+    "t2tape1_1_neg_forest_t262-292s@17s",
+    "t2tape1_1_neg_forest_t262-292s@19s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 clip_b32 \u00b7 fusion (RRF)",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.06666666666666667,
+   "nDCG@10": 0.0,
+   "ms": 60.7,
+   "top5": [
+    "3_1_neg_fields_redroof_t15-45s@13s",
+    "lds_military_vehicle_t181-211s@30s",
+    "3_1_neg_fields_redroof_t15-45s@24s",
+    "3_1_neg_fields_redroof_t15-45s@12s",
+    "pos_redpickup_people_t150-180s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 65.2,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "t2tape2_1_pos_redcar_t169-199s@7s",
+    "1_1_pos_redcar_person_t83-113s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 54.5,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@5s",
+    "t2tape2_1_pos_redcar_t169-199s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 55.3,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "t2tape2_1_pos_redcar_t169-199s@7s",
+    "2tape2_1_pos_redpickup_t24-54s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 56.1,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "t2tape2_1_pos_redcar_t169-199s@0s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@5s",
+    "1_1_pos_redcar_person_t83-113s@25s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7624164915943118,
+   "ms": 54.1,
+   "top5": [
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@22s",
+    "2tape2_1_pos_redpickup_t24-54s@22s",
+    "pos_redpickup_people_t171-201s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.0,
+   "P@10": 0.1,
+   "Hit@5": 0.0,
+   "MRR": 0.1,
+   "nDCG@10": 0.06362078819895171,
+   "ms": 55.7,
+   "top5": [
+    "pos_redpickup_people_t150-180s@24s",
+    "pos_redpickup_people_t150-180s@29s",
+    "pos_redpickup_people_t150-180s@27s",
+    "pos_redpickup_people_t150-180s@28s",
+    "pos_redpickup_people_t150-180s@26s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.61886564587798,
+   "ms": 56.9,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@30s",
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "1_1_pos_redcar_person_t83-113s@27s",
+    "pos_redpickup_people_t171-201s@9s",
+    "pos_redpickup_people_t150-180s@5s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 54.2,
+   "top5": [
+    "pos_redpickup_people_t150-180s@8s",
+    "1_1_pos_redcar_person_t83-113s@25s",
+    "pos_redpickup_people_t150-180s@6s",
+    "1_1_pos_redcar_person_t83-113s@26s",
+    "t2tape2_1_pos_redcar_t169-199s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9363792118010481,
+   "ms": 56.5,
+   "top5": [
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@22s",
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.2,
+   "P@10": 0.4,
+   "Hit@5": 1.0,
+   "MRR": 0.3333333333333333,
+   "nDCG@10": 0.3312392961638527,
+   "ms": 58.1,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@30s",
+    "t2tape2_1_pos_redcar_t169-199s@2s",
+    "pos_redpickup_people_t150-180s@24s",
+    "t2tape2_1_pos_redcar_t169-199s@1s",
+    "t2tape2_1_pos_redcar_t169-199s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9305687780632227,
+   "ms": 56.6,
+   "top5": [
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@22s",
+    "pos_redpickup_people_t171-201s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.2,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.5075394027672818,
+   "ms": 55.5,
+   "top5": [
+    "pos_redpickup_people_t171-201s@24s",
+    "pickup_redsuv_people_t132-162s@2s",
+    "pickup_redsuv_people_t132-162s@1s",
+    "pickup_redsuv_people_t132-162s@4s",
+    "pickup_redsuv_people_t132-162s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.914856882358379,
+   "ms": 57.2,
+   "top5": [
+    "t2tape1_1_neg_forest_t262-292s@5s",
+    "t2tape1_1_neg_forest_t262-292s@22s",
+    "t2tape1_1_neg_forest_t262-292s@3s",
+    "t2tape1_1_neg_forest_t262-292s@23s",
+    "3_1_neg_fields_redroof_t15-45s@3s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 frame_img",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 75.6,
+   "top5": [
+    "t2tape1_1_neg_forest_t262-292s@10s",
+    "t2tape1_1_neg_forest_t262-292s@11s",
+    "t2tape1_1_neg_forest_t262-292s@9s",
+    "t2tape1_1_neg_forest_t262-292s@12s",
+    "t2tape1_1_neg_forest_t262-292s@23s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 305.7,
+   "top5": [
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t171-201s@2s",
+    "pickup_redsuv_people_t132-162s@27s",
+    "pos_redpickup_people_t171-201s@4s",
+    "pos_redpickup_people_t150-180s@11s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 64.6,
+   "top5": [
+    "pos_redpickup_people_t171-201s@2s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "pickup_redsuv_people_t132-162s@9s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "pickup_redsuv_people_t132-162s@12s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 0.8,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8899541168509599,
+   "ms": 54.0,
+   "top5": [
+    "pos_redpickup_people_t171-201s@2s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t171-201s@8s",
+    "pos_redpickup_people_t150-180s@6s",
+    "1_1_pos_redcar_person_t83-113s@27s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 59.3,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@6s",
+    "pos_redpickup_people_t171-201s@2s",
+    "pickup_redsuv_people_t132-162s@9s",
+    "pickup_redsuv_people_t132-162s@26s",
+    "pos_redpickup_people_t150-180s@9s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9266360779006398,
+   "ms": 56.6,
+   "top5": [
+    "pos_redpickup_people_t171-201s@26s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "1_1_pos_redcar_person_t83-113s@27s",
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t171-201s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7093753650484099,
+   "ms": 54.8,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@0s",
+    "pos_redpickup_people_t150-180s@22s",
+    "pos_redpickup_people_t150-180s@7s",
+    "pos_redpickup_people_t150-180s@10s",
+    "pickup_redsuv_people_t132-162s@26s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8630152897016882,
+   "ms": 53.7,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@0s",
+    "pos_redpickup_people_t150-180s@7s",
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t171-201s@0s",
+    "pos_redpickup_people_t150-180s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 53.9,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@22s",
+    "t2tape2_1_pos_redcar_t169-199s@5s",
+    "pickup_redsuv_people_t132-162s@27s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pickup_redsuv_people_t132-162s@20s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7670273914429263,
+   "ms": 54.0,
+   "top5": [
+    "pos_redpickup_people_t171-201s@26s",
+    "pos_redpickup_people_t171-201s@20s",
+    "pos_redpickup_people_t171-201s@24s",
+    "pos_redpickup_people_t171-201s@29s",
+    "t2tape2_1_pos_redcar_t169-199s@18s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8579809428223729,
+   "ms": 50.5,
+   "top5": [
+    "pos_redpickup_people_t171-201s@2s",
+    "pos_redpickup_people_t171-201s@26s",
+    "1_1_pos_redcar_person_t83-113s@26s",
+    "pickup_redsuv_people_t132-162s@13s",
+    "pos_redpickup_people_t171-201s@0s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.4,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.4329570418332233,
+   "ms": 53.3,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@18s",
+    "pos_redpickup_people_t171-201s@20s",
+    "t2tape2_1_pos_redcar_t169-199s@22s",
+    "pos_redpickup_people_t171-201s@29s",
+    "t2tape2_1_pos_redcar_t169-199s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6180396628416763,
+   "ms": 61.0,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "s_pedestrian_vehicle_t255-285s@12s",
+    "1_1_pos_redcar_person_t83-113s@21s",
+    "1_1_pos_redcar_person_t83-113s@26s",
+    "1_1_pos_redcar_person_t83-113s@27s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 140.4,
+   "top5": [
+    "3_1_neg_fields_redroof_t15-45s@17s",
+    "1_1_pos_redcar_person_t83-113s@0s",
+    "s_pedestrian_vehicle_t255-285s@26s",
+    "pos_redpickup_people_t171-201s@24s",
+    "pos_redpickup_people_t171-201s@15s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 crop_img",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.0,
+   "nDCG@10": 0.0,
+   "ms": 89.1,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@27s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "pos_redpickup_people_t150-180s@24s",
+    "2tape2_1_pos_redpickup_t24-54s@27s",
+    "1_1_pos_redcar_person_t83-113s@2s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 69.8,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "pos_redpickup_people_t150-180s@3s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "2tape2_1_pos_redpickup_t24-54s@11s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 100.6,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "2tape2_1_pos_redpickup_t24-54s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 67.5,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "pickup_redsuv_people_t132-162s@3s",
+    "pickup_redsuv_people_t132-162s@6s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.8,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.8572048559638626,
+   "ms": 65.3,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@2s",
+    "t2tape2_1_pos_redcar_t169-199s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "pickup_redsuv_people_t132-162s@6s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6683063269107928,
+   "ms": 60.0,
+   "top5": [
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@22s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "2tape2_1_pos_redpickup_t24-54s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7753366239771083,
+   "ms": 56.6,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@0s",
+    "2tape2_1_pos_redpickup_t24-54s@5s",
+    "pos_redpickup_people_t150-180s@14s",
+    "pos_redpickup_people_t150-180s@5s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.933745776545611,
+   "ms": 57.9,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@26s",
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pickup_redsuv_people_t132-162s@28s",
+    "pickup_redsuv_people_t132-162s@23s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7007731679885373,
+   "ms": 84.7,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@25s",
+    "pickup_redsuv_people_t132-162s@2s",
+    "pos_redpickup_people_t150-180s@8s",
+    "2tape2_1_pos_redpickup_t24-54s@17s",
+    "3_1_neg_fields_redroof_t15-45s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.5430029249822634,
+   "ms": 143.1,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "pos_redpickup_people_t171-201s@22s",
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@23s",
+    "2tape2_1_pos_redpickup_t24-54s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.5152880109744815,
+   "ms": 165.0,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@1s",
+    "s_pedestrian_vehicle_t255-285s@2s",
+    "t2tape2_1_pos_redcar_t169-199s@25s",
+    "pos_redpickup_people_t171-201s@18s",
+    "2tape2_1_pos_redpickup_t24-54s@17s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 0.6,
+   "P@10": 0.6,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6754160255557637,
+   "ms": 189.3,
+   "top5": [
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@22s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "2tape2_1_pos_redpickup_t24-54s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.6177639991612475,
+   "ms": 236.9,
+   "top5": [
+    "pos_redpickup_people_t171-201s@22s",
+    "pos_redpickup_people_t171-201s@23s",
+    "pos_redpickup_people_t171-201s@21s",
+    "2tape2_1_pos_redpickup_t24-54s@29s",
+    "1_1_pos_redcar_person_t83-113s@23s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.2,
+   "P@10": 0.1,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.22009176629808017,
+   "ms": 145.7,
+   "top5": [
+    "t2tape1_1_neg_forest_t262-292s@0s",
+    "lds_military_vehicle_t181-211s@30s",
+    "lds_military_vehicle_t181-211s@0s",
+    "s_pedestrian_vehicle_t255-285s@26s",
+    "s_pedestrian_vehicle_t255-285s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 caption",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.2,
+   "P@10": 0.1,
+   "Hit@5": 1.0,
+   "MRR": 0.5,
+   "nDCG@10": 0.13886244387355454,
+   "ms": 128.6,
+   "top5": [
+    "lds_military_vehicle_t181-211s@30s",
+    "t2tape1_1_neg_forest_t262-292s@0s",
+    "2tape2_1_pos_redpickup_t24-54s@1s",
+    "pos_redpickup_people_t171-201s@13s",
+    "s_pedestrian_vehicle_t255-285s@26s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 147.0,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "pos_redpickup_people_t171-201s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "pickup_redsuv_people_t132-162s@27s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 70.4,
+   "top5": [
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "pickup_redsuv_people_t132-162s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "1_1_pos_redcar_person_t83-113s@24s",
+    "2tape2_1_pos_redpickup_t24-54s@10s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 70.8,
+   "top5": [
+    "t2tape2_1_pos_redcar_t169-199s@21s",
+    "2tape2_1_pos_redpickup_t24-54s@4s",
+    "pos_redpickup_people_t150-180s@9s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@9s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 114.1,
+   "top5": [
+    "pickup_redsuv_people_t132-162s@6s",
+    "2tape2_1_pos_redpickup_t24-54s@9s",
+    "2tape2_1_pos_redpickup_t24-54s@11s",
+    "2tape2_1_pos_redpickup_t24-54s@10s",
+    "pickup_redsuv_people_t132-162s@26s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9216017310213246,
+   "ms": 101.2,
+   "top5": [
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@20s",
+    "pos_redpickup_people_t171-201s@26s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "P@5": 0.4,
+   "P@10": 0.5,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.523153411299647,
+   "ms": 76.6,
+   "top5": [
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t171-201s@10s",
+    "pos_redpickup_people_t171-201s@9s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@22s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "P@5": 0.8,
+   "P@10": 0.7,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.7542686714597936,
+   "ms": 151.4,
+   "top5": [
+    "pos_redpickup_people_t150-180s@5s",
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t171-201s@7s",
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t150-180s@4s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 131.9,
+   "top5": [
+    "pos_redpickup_people_t150-180s@6s",
+    "pos_redpickup_people_t150-180s@9s",
+    "pos_redpickup_people_t150-180s@10s",
+    "pos_redpickup_people_t150-180s@7s",
+    "pos_redpickup_people_t150-180s@11s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 100.6,
+   "top5": [
+    "pos_redpickup_people_t171-201s@21s",
+    "pos_redpickup_people_t171-201s@20s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@26s",
+    "pos_redpickup_people_t171-201s@28s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9305687780632227,
+   "ms": 77.4,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t171-201s@26s",
+    "pos_redpickup_people_t171-201s@2s",
+    "pos_redpickup_people_t171-201s@18s",
+    "1_1_pos_redcar_person_t83-113s@26s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "P@5": 1.0,
+   "P@10": 0.9,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 0.9266360779006398,
+   "ms": 154.5,
+   "top5": [
+    "pos_redpickup_people_t171-201s@20s",
+    "pos_redpickup_people_t171-201s@29s",
+    "pos_redpickup_people_t171-201s@26s",
+    "pos_redpickup_people_t171-201s@28s",
+    "pos_redpickup_people_t171-201s@21s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "P@5": 1.0,
+   "P@10": 1.0,
+   "Hit@5": 1.0,
+   "MRR": 1.0,
+   "nDCG@10": 1.0,
+   "ms": 68.4,
+   "top5": [
+    "1_1_pos_redcar_person_t83-113s@29s",
+    "pos_redpickup_people_t171-201s@20s",
+    "pos_redpickup_people_t150-180s@24s",
+    "pos_redpickup_people_t171-201s@18s",
+    "pos_redpickup_people_t171-201s@24s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.1,
+   "Hit@5": 0.0,
+   "MRR": 0.125,
+   "nDCG@10": 0.06943122193677727,
+   "ms": 70.8,
+   "top5": [
+    "s_pedestrian_vehicle_t255-285s@26s",
+    "s_pedestrian_vehicle_t255-285s@24s",
+    "s_pedestrian_vehicle_t255-285s@18s",
+    "s_pedestrian_vehicle_t255-285s@12s",
+    "3_1_neg_fields_redroof_t15-45s@13s"
+   ]
+  },
+  {
+   "config": "semantic \u00b7 mobileclip2_s0 \u00b7 fusion (RRF)",
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "P@5": 0.0,
+   "P@10": 0.0,
+   "Hit@5": 0.0,
+   "MRR": 0.07692307692307693,
+   "nDCG@10": 0.0,
+   "ms": 70.5,
+   "top5": [
+    "s_pedestrian_vehicle_t255-285s@26s",
+    "3_1_neg_fields_redroof_t15-45s@13s",
+    "t2tape2_1_pos_redcar_t169-199s@25s",
+    "2tape2_1_pos_redpickup_t24-54s@27s",
+    "s_pedestrian_vehicle_t255-285s@24s"
+   ]
+  }
+ ],
+ "sheet": [
+  {
+   "id": 1,
+   "question": "red pickup truck",
+   "type": "keyword",
+   "answer": "event:civilian_vehicle",
+   "notes": "exact keywords",
+   "status": "draft"
+  },
+  {
+   "id": 2,
+   "question": "red car",
+   "type": "keyword",
+   "answer": "event:civilian_vehicle",
+   "notes": "exact keywords",
+   "status": "draft"
+  },
+  {
+   "id": 3,
+   "question": "red pikup trck",
+   "type": "typo",
+   "answer": "event:civilian_vehicle",
+   "notes": "typos -> fuzzy should win",
+   "status": "draft"
+  },
+  {
+   "id": 4,
+   "question": "redd car",
+   "type": "typo",
+   "answer": "event:civilian_vehicle",
+   "notes": "typo",
+   "status": "draft"
+  },
+  {
+   "id": 5,
+   "question": "pedestrain walking",
+   "type": "typo",
+   "answer": "event:civilian_person",
+   "notes": "typo",
+   "status": "draft"
+  },
+  {
+   "id": 6,
+   "question": "civilian automobile on the military base",
+   "type": "paraphrase",
+   "answer": "event:civilian_vehicle",
+   "notes": "synonyms -> semantic",
+   "status": "draft"
+  },
+  {
+   "id": 7,
+   "question": "a non-military vehicle parked near a building",
+   "type": "paraphrase",
+   "answer": "event:civilian_vehicle",
+   "notes": "paraphrase",
+   "status": "draft"
+  },
+  {
+   "id": 8,
+   "question": "brightly painted civilian vehicle",
+   "type": "paraphrase",
+   "answer": "event:civilian_vehicle",
+   "notes": "paraphrase",
+   "status": "draft"
+  },
+  {
+   "id": 9,
+   "question": "people walking on foot",
+   "type": "keyword",
+   "answer": "event:civilian_person",
+   "notes": "person events",
+   "status": "draft"
+  },
+  {
+   "id": 10,
+   "question": "a person standing near parked vehicles",
+   "type": "paraphrase",
+   "answer": "event:civilian_person",
+   "notes": "person + context",
+   "status": "draft"
+  },
+  {
+   "id": 11,
+   "question": "pedestrians on a road",
+   "type": "keyword",
+   "answer": "event:civilian_person",
+   "notes": "",
+   "status": "draft"
+  },
+  {
+   "id": 12,
+   "question": "someone walking around the yard",
+   "type": "paraphrase",
+   "answer": "event:civilian_person",
+   "notes": "paraphrase",
+   "status": "draft"
+  },
+  {
+   "id": 13,
+   "question": "dense forest",
+   "type": "scene",
+   "answer": "clip:forest",
+   "notes": "scene-level; mostly frames the VLM never captioned",
+   "status": "draft"
+  },
+  {
+   "id": 14,
+   "question": "trees and woodland with no vehicles",
+   "type": "scene",
+   "answer": "clip:forest",
+   "notes": "paraphrase of a scene",
+   "status": "draft"
+  }
+ ]
+}

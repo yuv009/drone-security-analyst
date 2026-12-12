@@ -10,10 +10,13 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
+import commander
 import stream
 from convert import VIDEO_EXT, to_browser_mp4
 from missions import MILITARY_BASE
 from prod.common import KIND_NAME, SEV_ICON, SEV_ORDER, fmt_t, summarize_patrol
+from retrieval import agent as A
+from tracking import COLORS
 from ui_utils import LIBRARY
 
 UPLOADS = LIBRARY / "uploads"
@@ -41,15 +44,67 @@ with st.container(border=True):
         sample = st.selectbox("…or use a sample patrol clip", [None] + samples, disabled=running,
                               format_func=lambda p: "—" if p is None else p.stem)
     with c2:
-        with st.expander("Mission", expanded=False):
-            mission = st.text_area("What should the drone watch for?", MILITARY_BASE, height=170,
-                                   label_visibility="collapsed", disabled=running)
         with st.expander("Playback", expanded=False):
             speed = st.select_slider("Speed", [1.0, 2.0, 5.0], value=1.0, format_func=lambda x: f"{x:g}×",
                                      disabled=running)
             delay = st.slider("Display delay (s)", 0, 15, 8, disabled=running,
                               help="The player runs this far behind live processing, so most alerts are already "
                                    "confirmed by the AI when their moment is on screen.")
+    # ---- mission -> Commander -> detector rules + AI-review prompt (configured once, before the feed)
+    with st.expander("🧭 Mission — the Commander sets up the detector rules and the AI review from it", expanded=True):
+        mission = st.text_area("What should the drone watch for? (plain English)", MILITARY_BASE, height=110,
+                               disabled=running)
+        if st.button("🧭 Configure", disabled=running or not mission.strip(),
+                     help="One AI call turns the mission into detector rules + an AI-review prompt. You can edit "
+                          "them before starting. If you skip this, Start configures automatically."):
+            try:
+                with st.spinner("The Commander is configuring the patrol…"):
+                    prof, fixes = commander.configure(mission)
+                st.session_state.update(prod_profile=prof, prod_fixes=fixes,
+                                        prod_pver=st.session_state.get("prod_pver", 0) + 1)
+            except Exception as ex:                                                  # noqa: BLE001
+                st.error(f"Commander failed: {ex}")
+        prof = st.session_state.get("prod_profile")
+        if prof and prof["mission"] != mission.strip():
+            st.caption("⚠️ The mission text changed — press **Configure** again (or Start will re-configure).")
+            prof = None
+        edited = None
+        if prof:
+            pv = st.session_state.get("prod_pver", 0)
+            st.success(f"**{prof['summary']}**")
+            if prof.get("reasoning"):
+                st.caption("Why: " + prof["reasoning"])
+            for f in st.session_state.get("prod_fixes", []):
+                st.caption("🔧 Safety check adjusted: " + f)
+            rc = st.columns(4)
+            names = {"new_person": "New person appears", "loitering": "Loitering in zone",
+                     "crowd": "Crowd / group", "civilian_vehicle": "Vehicle colour"}
+            rules = {k: rc[i].toggle(names[k], prof["rules"][k], key=f"pr_{k}_{pv}", help=commander.RULES[k],
+                                     disabled=running) for i, k in enumerate(commander.RULES)}
+            nc = st.columns(4)
+            lo, hi = commander.RANGES["loiter_s"]
+            loiter = nc[0].number_input("Loiter limit (s)", lo, hi, float(prof["loiter_s"]), key=f"plo_{pv}",
+                                        disabled=running or not rules["loitering"])
+            lo, hi = commander.RANGES["crowd_n"]
+            crowd = nc[1].number_input("Group size (people)", lo, hi, int(prof["crowd_n"]), key=f"pcr_{pv}",
+                                       disabled=running or not rules["crowd"])
+            lo, hi = commander.RANGES["heartbeat_s"]
+            hb = nc[2].number_input("AI check-in every (s)", lo, hi, float(prof["heartbeat_s"]), key=f"phb_{pv}",
+                                    disabled=running, help="The AI also reviews one frame this often, even if no "
+                                                           "detector rule fired (catches what the detector can't see).")
+            zones = list(commander.ZONES)
+            zone = nc[3].selectbox("Zone of interest", zones, zones.index(prof["zone"]), key=f"pzn_{pv}",
+                                   disabled=running)
+            colors = st.multiselect("Vehicle colours that raise an alert", COLORS, prof["bad_colors"],
+                                    key=f"pbc_{pv}", disabled=running or not rules["civilian_vehicle"])
+            vlm_p = st.text_area("Instructions for the AI review", prof["vlm_prompt"], height=110,
+                                 key=f"pvp_{pv}", disabled=running)
+            nd = st.text_input("The detector can't see these — only the AI review can (comma-separated)",
+                               ", ".join(prof["not_detectable"]), key=f"pnd_{pv}", disabled=running)
+            edited, _ = commander.validate(
+                {**prof, "rules": rules, "loiter_s": loiter, "crowd_n": crowd, "heartbeat_s": hb, "zone": zone,
+                 "bad_colors": colors, "vlm_prompt": vlm_p,
+                 "not_detectable": [x.strip() for x in nd.split(",") if x.strip()]}, mission)
     b1, b2 = st.columns([4, 1])
     go = b1.button("▶ Start live analysis", type="primary", width="stretch",
                    disabled=running or (up is None and sample is None))
@@ -68,7 +123,23 @@ if go:
             video = to_browser_mp4(dst)
     else:
         video = sample
-    st.session_state["prod_stream"] = stream.Stream(video, speed=speed, mission=mission, embed=True).start()
+    if edited is None:                                   # not configured yet -> configure now, as is
+        try:
+            with st.spinner("The Commander is configuring the patrol…"):
+                edited, fixes = commander.configure(mission)
+            st.session_state.update(prod_profile=edited, prod_fixes=fixes,
+                                    prod_pver=st.session_state.get("prod_pver", 0) + 1)
+        except Exception as ex:                                                      # noqa: BLE001
+            st.error(f"Commander failed ({ex}) — using the default military rules.")
+            edited = None
+    if edited:
+        s_new = stream.Stream(video, speed=speed, embed=True, dedup=True, params=commander.to_params(edited),
+                              heartbeat_s=edited["heartbeat_s"], mission=commander.vlm_mission(edited))
+    else:
+        s_new = stream.Stream(video, speed=speed, mission=mission, embed=True, dedup=True)
+    s_new.dir.mkdir(parents=True, exist_ok=True)
+    (s_new.dir / "profile.json").write_text(json.dumps(edited or {"mission": mission, "default": True}, indent=1))
+    st.session_state["prod_stream"] = s_new.start()
     st.session_state["prod_delay"] = delay
     st.session_state.pop("prod_summary", None)
     st.rerun()
@@ -137,7 +208,9 @@ def live_panel():
     m = st.columns(3)
     m[0].metric("Alerts", len(alerts))
     m[1].metric("Moments → AI", f"{v.get('done', 0)}/{v.get('queued', 0)}")
-    m[2].metric("Indexed", e.get("vectors", 0))
+    m[2].metric("Indexed", e.get("vectors", 0),
+                delta=f"{e['skipped']} already indexed" if e.get("skipped") else None, delta_color="off",
+                help="Seconds of this clip that were already indexed in an earlier run are not embedded again.")
     if any("429" in x or "RESOURCE_EXHAUSTED" in x for x in S["errors"]) or v.get("failed"):
         st.warning("⚠️ Some moments could not be reviewed by the AI (free-tier quota?). Detector alerts still apply.")
     if not alerts:
@@ -192,3 +265,71 @@ if S["status"] in ("finished", "stopped"):
 elif S["status"] == "error":
     for err in S["errors"]:
         st.error(err)
+
+# ------------------------------------------------------------------ ask about this feed (works while it plays)
+st.divider()
+st.subheader("💬 Ask about this feed")
+st.caption("Questions are answered from this feed only — what has been analysed so far (refreshed every ~10 s while "
+           "it plays). For all patrols, use the Retrieval Analyst.")
+if not os.environ.get("PINECONE_API_KEY"):
+    st.warning("PINECONE_API_KEY is needed for questions (Streamlit secrets / .env).")
+    st.stop()
+
+
+def feed_agent(s):
+    """Agent over this run only; data reloaded on every question so a running feed is up to date."""
+    if not (s.dir / "items.jsonl").exists():
+        return None
+    tools = A.Tools(A.DemoData(runs=[s.dir], demo=False), stream._embedder())
+    conv = st.session_state.get("feed_conv")
+    if conv is None or getattr(conv, "run_id", None) != s.run_id:
+        conv = A.Agent(tools, mission=s.mission)
+        conv.run_id = s.run_id
+        st.session_state["feed_conv"], st.session_state["feed_hist"] = conv, []
+    else:
+        conv.set_tools(tools)
+    return conv
+
+
+hist = st.session_state.get("feed_hist", []) if getattr(st.session_state.get("feed_conv"), "run_id", None) == s.run_id else []
+examples = ["How many people have been seen so far?", "Show me groups of people",
+            "Any high alerts? What should I do?"]
+q = None
+ec = st.columns(len(examples) + 1)
+for c, ex in zip(ec, examples):
+    if c.button(ex, width="stretch", key=f"fq_{ex}"):
+        q = ex
+if ec[-1].button("New conversation", width="stretch") and st.session_state.get("feed_conv"):
+    st.session_state["feed_conv"].reset()
+    hist = st.session_state["feed_hist"] = []
+q = st.chat_input("Ask about this feed…") or q
+if q:
+    with st.spinner("Searching this feed…"):
+        conv = feed_agent(s)
+        if conv is None:
+            r = {"answer": "Nothing has been indexed yet — give the feed a few seconds.", "trace": [],
+                 "evidence": {}, "seconds": 0}
+        else:
+            try:
+                r = conv.ask(q)
+            except Exception as e:                                                   # noqa: BLE001
+                r = {"answer": f"Sorry — {type(e).__name__}: {e}", "trace": [], "evidence": {}, "seconds": 0}
+            hist = st.session_state["feed_hist"]
+    hist.append((q, r))
+    st.session_state["feed_hist"] = hist
+for q_, r in reversed(hist):
+    with st.chat_message("user"):
+        st.write(q_)
+    with st.chat_message("assistant"):
+        st.markdown(r["answer"])
+        refs = [x for x in A.cited_refs(r["answer"]) if x in r["evidence"]]
+        if refs:
+            cols = st.columns(4)
+            for n, ref in enumerate(refs[:8]):
+                ev = r["evidence"][ref]
+                cols[n % 4].image(ev["path"], caption=f"[{ref}] {ev['label']}")
+        if r.get("trace"):
+            with st.expander(f"How this was answered · {r['seconds']} s"):
+                for t in r["trace"]:
+                    st.markdown(f"**{t['tool']}** `{json.dumps(t['args'])}`")
+                    st.json(t["result"], expanded=False)
