@@ -6,3 +6,6 @@ output/prod_runs/
 process logs/
 vids and clips/uploads/
 output/runs/
+output/stream_runs/
+uploads/
+*.bak

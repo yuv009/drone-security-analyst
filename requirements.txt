@@ -11,3 +11,7 @@ pandas==3.1.2
 numpy==2.5.3
 httpx==0.28.1
 imageio-ffmpeg==0.8.2
+open_clip_torch==4.3.0
+timm==1.0.30
+pinecone==11.0.0
+python-dotenv==1.2.4
